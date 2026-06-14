@@ -9,66 +9,50 @@ const NoteDetailPage = () => {
   const [note, setNote] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-
   const navigate = useNavigate();
-
   const { id } = useParams();
-
   useEffect(() => {
     const fetchNote = async () => {
       try {
-        const res = await axios.get(`/notes/${id}`);
+        const res = await axios.get(`/api/notes/${id}`);
         setNote(res.data);
-      } 
-      catch (error) {
+      } catch (error) {
         console.log("Error in fetching note", error);
         toast.error("Failed to fetch the note");
-      } 
-      finally {
+      } finally {
         setLoading(false);
       }
     };
-
     fetchNote();
   }, [id]);
-
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this note?")) return;
-
     try {
-      await axios.delete(`/notes/${id}`);
+      await axios.delete(`/api/notes/${id}`);
       toast.success("Note deleted");
       navigate("/");
-    } 
-    catch (error) {
+    } catch (error) {
       console.log("Error deleting the note:", error);
       toast.error("Failed to delete note");
     }
-    
   };
-
   const handleSave = async () => {
     if (!note.title.trim() || !note.content.trim()) {
       toast.error("Please add a title or content");
       return;
     }
-
     setSaving(true);
-
     try {
-      await axios.put(`/notes/${id}`, note);
+      await axios.put(`/api/notes/${id}`, note);
       toast.success("Note updated successfully");
       navigate("/");
-    } 
-    catch (error) {
+    } catch (error) {
       console.log("Error saving the note:", error);
       toast.error("Failed to update note");
-    } 
-    finally {
+    } finally {
       setSaving(false);
     }
   };
-
   if (loading) {
     return (
       <div className="min-h-screen bg-base-200 flex items-center justify-center">
@@ -76,7 +60,6 @@ const NoteDetailPage = () => {
       </div>
     );
   }
-
   return (
     <div className="min-h-screen bg-base-200">
       <div className="container mx-auto px-4 py-8">
@@ -91,7 +74,6 @@ const NoteDetailPage = () => {
               Delete Note
             </button>
           </div>
-
           <div className="card bg-base-100">
             <div className="card-body">
               <div className="form-control mb-4">
@@ -106,7 +88,6 @@ const NoteDetailPage = () => {
                   onChange={(e) => setNote({ ...note, title: e.target.value })}
                 />
               </div>
-
               <div className="form-control mb-4">
                 <label className="label">
                   <span className="label-text">Content</span>
@@ -118,7 +99,6 @@ const NoteDetailPage = () => {
                   onChange={(e) => setNote({ ...note, content: e.target.value })}
                 />
               </div>
-
               <div className="card-actions justify-end">
                 <button className="btn btn-primary" disabled={saving} onClick={handleSave}>
                   {saving ? "Saving..." : "Save Changes"}

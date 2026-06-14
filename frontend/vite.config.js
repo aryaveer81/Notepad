@@ -11,11 +11,12 @@ export default defineConfig({
 
   server: {
     proxy: {
-      '/notes': {
+      '/api/notes': {
         target: 'http://localhost:5001',
         changeOrigin: true,
       }
     }
   }
 })
+
 
