@@ -42,25 +42,25 @@ const CreatePage = () => {
             <div className="card-body">
               <h2 className="card-title text-2xl mb-4">Create New Note</h2>
               <form onSubmit={handleSubmit}>
-                <div className="form-control mb-4">
-                  <label className="label">
-                    <span className="label-text">Title</span>
+                <div className="form-control mb-6">
+                  <label className="mb-2 block text-sm font-medium text-base-content/80">
+                    Title
                   </label>
                   <input
                     type="text"
                     placeholder="Note Title"
-                    className="input input-bordered"
+                    className="input input-bordered w-full"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                   />
                 </div>
-                <div className="form-control mb-4">
-                  <label className="label">
-                    <span className="label-text">Content</span>
+                <div className="form-control mb-6">
+                  <label className="mb-2 block text-sm font-medium text-base-content/80">
+                    Content
                   </label>
                   <textarea
                     placeholder="Write your note here..."
-                    className="textarea textarea-bordered h-32"
+                    className="textarea textarea-bordered h-32 w-full"
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                   />
