@@ -3,7 +3,7 @@ import Navbar from "../components/navbar";
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import NoteCard from "../components/notecard";
-import NotesNotFound from "../components/notenotFound";
+import NotesNotFound from "../components/notenotfound";
 import axios from "axios";
 
 const HomePage = () => {
