@@ -2,7 +2,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router";
-import axios from "axios";
+import api, { isRateLimitError } from "../lib/api";
 
 const CreatePage = () => {
   const [title, setTitle] = useState("");
@@ -17,7 +17,7 @@ const CreatePage = () => {
     }
     setLoading(true);
     try {
-      await axios.post("/api/notes", {
+      await api.post("/api/notes", {
         title,
         content,
       });
@@ -25,7 +25,9 @@ const CreatePage = () => {
       navigate("/");
     } catch (error) {
       console.log("Error creating note", error);
-      toast.error("Failed to create note");
+      if (!isRateLimitError(error)) {
+        toast.error("Failed to create note");
+      }
     } finally {
       setLoading(false);
     }
