@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import axios from "axios";
+import api, { isRateLimitError } from "../lib/api";
 import toast from "react-hot-toast";
 import { ArrowLeftIcon, LoaderIcon, Trash2Icon } from "lucide-react";
 
@@ -14,11 +14,13 @@ const NoteDetailPage = () => {
   useEffect(() => {
     const fetchNote = async () => {
       try {
-        const res = await axios.get(`/api/notes/${id}`);
+        const res = await api.get(`/api/notes/${id}`);
         setNote(res.data);
       } catch (error) {
         console.log("Error in fetching note", error);
-        toast.error("Failed to fetch the note");
+        if (!isRateLimitError(error)) {
+          toast.error("Failed to fetch the note");
+        }
       } finally {
         setLoading(false);
       }
@@ -28,12 +30,14 @@ const NoteDetailPage = () => {
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this note?")) return;
     try {
-      await axios.delete(`/api/notes/${id}`);
+      await api.delete(`/api/notes/${id}`);
       toast.success("Note deleted");
       navigate("/");
     } catch (error) {
       console.log("Error deleting the note:", error);
-      toast.error("Failed to delete note");
+      if (!isRateLimitError(error)) {
+        toast.error("Failed to delete note");
+      }
     }
   };
   const handleSave = async () => {
@@ -43,12 +47,14 @@ const NoteDetailPage = () => {
     }
     setSaving(true);
     try {
-      await axios.put(`/api/notes/${id}`, note);
+      await api.put(`/api/notes/${id}`, note);
       toast.success("Note updated successfully");
       navigate("/");
     } catch (error) {
       console.log("Error saving the note:", error);
-      toast.error("Failed to update note");
+      if (!isRateLimitError(error)) {
+        toast.error("Failed to update note");
+      }
     } finally {
       setSaving(false);
     }
@@ -57,6 +63,18 @@ const NoteDetailPage = () => {
     return (
       <div className="min-h-screen bg-base-200 flex items-center justify-center">
         <LoaderIcon className="animate-spin size-10" />
+      </div>
+    );
+  }
+  if (!note) {
+    return (
+      <div className="min-h-screen bg-base-200 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-base-content/70">This note could not be loaded.</p>
+          <Link to="/" className="btn btn-ghost mt-4">
+            Back to Notes
+          </Link>
+        </div>
       </div>
     );
   }
