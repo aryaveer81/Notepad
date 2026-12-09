@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import notesRoutes from "./routes/notesRoutes.js";
 
 import { connectDB } from "./config/db.js";
+import { rateLimitMiddleware } from "./middleware/rateLimitMiddleware.js";
 
 import cors from "cors";
 
@@ -16,10 +17,11 @@ const app = express();
 const PORT = process.env.PORT || 5001;
 
 
-app.use(express.json()); 
 app.use(cors(
   {origin: "http://localhost:5173",}
 ));
+app.use("/api/notes", rateLimitMiddleware);
+app.use(express.json());
 app.use("/api/notes", notesRoutes);
 
 if (process.env.NODE_ENV === "production") {
