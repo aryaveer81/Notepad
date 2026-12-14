@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import toast from "react-hot-toast";
 import NoteCard from "../components/notecard";
 import NotesNotFound from "../components/notenotfound";
-import api, { isRateLimitError } from "../lib/api";
+import { isRateLimitError } from "../lib/api";
+import { getNotes } from "../services/notesApi";
 
 const HomePage = () => {
   const [notes, setNotes] = useState([]);
@@ -13,9 +14,9 @@ const HomePage = () => {
   useEffect(() => {
     const fetchNotes = async () => {
       try {
-        const res = await api.get("/api/notes");
-        console.log(res.data);
-        setNotes(res.data);
+        const notes = await getNotes();
+        console.log(notes);
+        setNotes(notes);
       } catch (error) {
         setLoadFailed(true);
         console.log("Error fetching notes");

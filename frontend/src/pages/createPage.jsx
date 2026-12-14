@@ -2,7 +2,8 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router";
-import api, { isRateLimitError } from "../lib/api";
+import { isRateLimitError } from "../lib/api";
+import { createNote } from "../services/notesApi";
 
 const CreatePage = () => {
   const [title, setTitle] = useState("");
@@ -17,7 +18,7 @@ const CreatePage = () => {
     }
     setLoading(true);
     try {
-      await api.post("/api/notes", {
+      await createNote({
         title,
         content,
       });

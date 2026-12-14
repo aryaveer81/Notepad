@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import api, { isRateLimitError } from "../lib/api";
+import { isRateLimitError } from "../lib/api";
+import { deleteNote, getNoteById, updateNote } from "../services/notesApi";
 import toast from "react-hot-toast";
 import { ArrowLeftIcon, LoaderIcon, Trash2Icon } from "lucide-react";
 
@@ -14,8 +15,8 @@ const NoteDetailPage = () => {
   useEffect(() => {
     const fetchNote = async () => {
       try {
-        const res = await api.get(`/api/notes/${id}`);
-        setNote(res.data);
+        const fetchedNote = await getNoteById(id);
+        setNote(fetchedNote);
       } catch (error) {
         console.log("Error in fetching note", error);
         if (!isRateLimitError(error)) {
@@ -30,7 +31,7 @@ const NoteDetailPage = () => {
   const handleDelete = async () => {
     if (!window.confirm("Are you sure you want to delete this note?")) return;
     try {
-      await api.delete(`/api/notes/${id}`);
+      await deleteNote(id);
       toast.success("Note deleted");
       navigate("/");
     } catch (error) {
@@ -47,7 +48,7 @@ const NoteDetailPage = () => {
     }
     setSaving(true);
     try {
-      await api.put(`/api/notes/${id}`, note);
+      await updateNote(id, note);
       toast.success("Note updated successfully");
       navigate("/");
     } catch (error) {
