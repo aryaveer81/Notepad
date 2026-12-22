@@ -1,4 +1,4 @@
-# ThinkBoard — Notes App
+# Notes App
 
 A full-stack note-taking application built with React, Express, and MongoDB. Create notes, browse your notes, edit them, and delete them through a simple interface.
 
